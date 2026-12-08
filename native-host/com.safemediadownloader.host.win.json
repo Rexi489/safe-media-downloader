@@ -1,0 +1,9 @@
+{
+  "name": "com.safemediadownloader.host",
+  "description": "Hardened Native Messaging Host for Safe Media Stream Downloader (yt-dlp + ffmpeg)",
+  "path": "host_launcher.bat",
+  "type": "stdio",
+  "allowed_extensions": [
+    "safe-media-downloader@rexi489.github.io"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "name": "safe-media-downloader",
+  "version": "1.0.0",
+  "private": true,
+  "author": "Rexi489",
+  "license": "MIT",
+  "homepage": "https://github.com/Rexi489/safe-media-downloader",
+  "description": "Security-hardened Firefox WebExtension (MV3) + Python Native Messaging Host for detecting and downloading non-DRM media streams.",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src tests build.mjs",
+    "lint:addon": "npm run build && web-ext lint --source-dir . --ignore-files \"**/*.ts\" tests native-host node_modules release package.json package-lock.json tsconfig.json vitest.config.ts eslint.config.mjs build.mjs README.md LICENSE PRIVACY_POLICY.md AMO_SUBMISSION.md",
+    "build:amo": "npm run build && web-ext build --source-dir . --artifacts-dir ./release --overwrite-dest --ignore-files \"**/*.ts\" tests native-host node_modules release package.json package-lock.json tsconfig.json vitest.config.ts eslint.config.mjs build.mjs README.md LICENSE PRIVACY_POLICY.md AMO_SUBMISSION.md",
+    "test": "vitest run",
+    "test:python": "python -m unittest discover -s tests/native-host -p \"test_*.py\" -v",
+    "verify": "npm run build && npm run typecheck && npm run lint && npm test && npm run test:python && npm run lint:addon"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.19.0",
+    "@types/node": "^22.13.0",
+    "esbuild": "^0.25.0",
+    "eslint": "^9.19.0",
+    "eslint-plugin-no-unsanitized": "^4.1.2",
+    "eslint-plugin-security": "^3.0.1",
+    "jsdom": "^26.0.0",
+    "typescript": "^5.7.0",
+    "typescript-eslint": "^8.24.0",
+    "vitest": "^3.0.0",
+    "web-ext": "^8.5.0"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "manifest_version": 3,
+  "name": "Safe Media Stream Downloader",
+  "version": "1.0.0",
+  "author": "Rexi489",
+  "homepage_url": "https://github.com/Rexi489/safe-media-downloader",
+  "description": "Detects verified non-DRM HTML5 and HLS media streams on the active tab and downloads them via browser downloads or an optional local Native Messaging host.",
+  "icons": {
+    "48": "icons/icon-48.png",
+    "96": "icons/icon-96.png",
+    "128": "icons/icon-128.png"
+  },
+  "permissions": [
+    "activeTab",
+    "downloads",
+    "scripting",
+    "storage",
+    "nativeMessaging"
+  ],
+  "optional_host_permissions": [
+    "https://*/*"
+  ],
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_title": "Safe Media Stream Downloader",
+    "default_icon": {
+      "48": "icons/icon-48.png",
+      "96": "icons/icon-96.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "options_ui": {
+    "page": "src/options/options.html",
+    "open_in_tab": false
+  },
+  "background": {
+    "scripts": ["dist/background.js"],
+    "type": "module"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; base-uri 'none';"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "safe-media-downloader@rexi489.github.io",
+      "strict_min_version": "128.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  }
+}

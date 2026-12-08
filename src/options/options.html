@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Safe Media Downloader Settings</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main class="options-container">
+      <h1>Safe Media Stream Downloader — Settings</h1>
+      <p class="subtitle">
+        All preferences are stored locally in Firefox storage. No browsing history or telemetry is recorded.
+      </p>
+
+      <section class="card">
+        <div class="field">
+          <label for="preferredFormat">Default Quality / Format</label>
+          <select id="preferredFormat">
+            <option value="best_mp4">Best Quality (MP4)</option>
+            <option value="1080p_mp4">1080p HD (MP4)</option>
+            <option value="720p_mp4">720p HD (MP4)</option>
+            <option value="480p_mp4">480p SD (MP4)</option>
+            <option value="audio_m4a">Audio Only (M4A)</option>
+            <option value="audio_mp3">Audio Only (MP3)</option>
+            <option value="best_webm">Best Quality (WebM)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="theme">Theme</label>
+          <select id="theme">
+            <option value="auto">System Default</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </div>
+
+        <div class="field checkbox-field">
+          <input id="allowHttp" type="checkbox" />
+          <label for="allowHttp">
+            Allow unencrypted <code>http://</code> media URLs (HTTPS-only recommended; private/local IPs remain blocked)
+          </label>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Optional Host Permission</h2>
+        <p class="hint">
+          Granting optional HTTPS permission lets the extension check cross-origin HLS (.m3u8) manifests for DRM keys prior to starting a download.
+        </p>
+        <div class="btn-row">
+          <button id="toggleHostPermBtn" type="button" class="btn btn-secondary">
+            Check Permission
+          </button>
+          <span id="hostPermStatus" class="status-text"></span>
+        </div>
+      </section>
+
+      <div class="btn-row">
+        <button id="saveBtn" type="button" class="btn btn-primary">Save Settings</button>
+        <span id="saveStatus" class="status-text" role="status" aria-live="polite"></span>
+      </div>
+
+      <section class="card">
+        <h2>About &amp; Privacy Policy</h2>
+        <p class="hint">
+          <strong>Safe Media Stream Downloader</strong> v1.0.0 — Created by
+          <a href="https://github.com/Rexi489" target="_blank" rel="noopener noreferrer">Rexi489</a>
+          (MIT License).
+        </p>
+        <p class="hint">
+          Privacy Policy: Zero telemetry, zero analytics, and zero browsing history storage.
+          Active-tab inspection runs only when opened, in an isolated world. DRM-protected streams are never bypassed and are blocked automatically.
+        </p>
+      </section>
+    </main>
+    <script type="module" src="../../dist/options.js"></script>
+  </body>
+</html>

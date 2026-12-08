@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Safe Media Stream Downloader</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="popup-shell">
+      <header class="topbar">
+        <div class="brand">
+          <h1 class="brand-title">Safe Media Downloader</h1>
+          <span id="hostBadge" class="host-badge host-checking">Checking host...</span>
+        </div>
+        <div class="topbar-actions">
+          <button id="rescanBtn" type="button" class="btn btn-ghost btn-sm">Rescan</button>
+          <button id="settingsBtn" type="button" class="btn btn-ghost btn-sm">Settings</button>
+        </div>
+      </header>
+
+      <section class="url-box" aria-label="Direct video link">
+        <form id="manualUrlForm" class="url-form">
+          <label for="manualUrlInput" class="sr-only">Video link URL</label>
+          <input
+            id="manualUrlInput"
+            type="url"
+            class="url-input"
+            placeholder="Paste link (YouTube, X, Instagram, MP4/HLS)..."
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button id="inspectLinkBtn" type="submit" class="btn btn-secondary btn-sm">Check Link</button>
+        </form>
+      </section>
+
+      <section id="statusBanner" class="status-banner" aria-live="polite" hidden></section>
+      <section id="streamContainer" class="stream-list" aria-live="polite"></section>
+
+      <footer class="footer-note">
+        <span>Active-tab only • Zero history • DRM blocked • by </span>
+        <a
+          href="https://github.com/Rexi489"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer-link"
+        >Rexi489</a>
+      </footer>
+    </main>
+    <script type="module" src="../../dist/popup.js"></script>
+  </body>
+</html>
